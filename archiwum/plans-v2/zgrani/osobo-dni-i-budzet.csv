@@ -1,0 +1,25 @@
+typ,pozycja,wartosc,jednostka,status,uwagi
+czas,Core development (aktywnosci kalendarz rankSlots Strażnik Łowca Copilot UI),78,h,szacunek,MVP wariant W3; niezmierzone; dla doswiadczonego dewelopera
+czas,Integracje (konto e-mail platnosc limity AI),46,h,szacunek,konto 16 + e-mail 6 + limity 10 + platnosc 14
+czas,DevOps / Infra (wdrozenie bezpieczenstwo),22,h,szacunek,
+czas,Design & UX (interfejs z prototypu),32,h,szacunek,
+czas,QA (Vitest Playwright),14,h,szacunek,
+czas,Growth & Ops (prywatnosc regulamin strony bledow),8,h,szacunek,
+czas,SUMA MVP (W3),200,h,szacunek,bez bufora
+czas,Bufor ryzyka 25% (procedura 20-30%),50,h,szacunek,
+czas,SUMA z buforem,250,h,szacunek,= 31 osobo-dni
+czas,Support & Ops po starcie,2,h/tydzien,zalozenie,do pomiaru; nie wliczone w sume MVP
+czas,Faza B (Plan B pogoda wyszukiwanie ics e-mail rytualy),56,h,szacunek,poza MVP
+czas,Glosowanie goscia bez konta,24-40,h,szacunek,decyzja otwarta
+budzet,Hosting,80,zl/mies,zalozenie,
+budzet,Domena,5,zl/mies,zalozenie,
+budzet,AI na ekipe Plus MVP (Haiku),0.14,zl/mies,policzone,ekonomia.py; zalozenia w zalozenia-kosztow.md
+budzet,AI na ekipe Plus MVP (Sonnet),2.88,zl/mies,policzone,
+budzet,AI na ekipe Plus faza B (Haiku 1 wysz.),1.20,zl/mies,policzone,
+budzet,AI na ekipe Plus faza B (Sonnet 2 wysz.),6.24,zl/mies,policzone,
+budzet,Oplata platnicza od 30 zl,1.45,zl,zalozenie,1.5% + 1 zl; do potwierdzenia
+budzet,Licencja pogody komercyjna (faza B),116,zl/mies,do potwierdzenia,$29 po kursie 4.0
+budzet,Koszty jednorazowe,brak danych,,brak danych,domena z gory konsultacje znak towarowy
+budzet,Koszty pracy,brak danych,,brak danych,projekt zaliczeniowy; wartosc rynkowa czasu nieznana
+budzet,Marketing pierwsze 3 miesiace,0,zl,zalozenie,tylko rozmowy i kanaly organiczne
+budzet,Minimalny budzet MVP 3 miesiace Haiku 4 ekipy pilotazowe,257,zl,policzone,255 zl stale + ok. 2 zl AI (4 x 0.14 x 3); z Sonnetem ok. 290 zl; bez kosztow jednorazowych

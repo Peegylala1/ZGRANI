@@ -1,0 +1,21 @@
+etap;element;godziny_bez_AI;godziny_z_AI;osobo_dni_z_AI;koszt_pilotaz_zl;status
+walidacja;eksperymenty E1–E6 z gtm-strategy.md;51;51;6,375;0;szacunek
+mvp;tablica pomysłów;16;10;1,25;0;szacunek
+mvp;głosowanie;10;5;0,625;0;szacunek
+mvp;dostępność i wybór terminu;18;10;1,25;0;szacunek
+mvp;eksport do kalendarza (.ics);4;2;0,25;0;szacunek
+mvp;dołączanie z linku bez konta;10;6;0,75;0;szacunek
+mvp;lista osób i zadania;10;5;0,625;0;szacunek
+mvp;link partnera z oznaczeniem;6;3;0,375;0;szacunek
+mvp;Łowca pomysłów (agent AI);24;16;2,0;0;szacunek
+mvp;konto organizatora;12;4;0,5;0;szacunek
+mvp;interfejs;30;15;1,875;0;szacunek
+mvp;testy;14;7;0,875;0;szacunek
+mvp;bezpieczeństwo i prywatność;14;8;1,0;0;szacunek
+mvp;wdrożenie;8;3;0,375;0;szacunek
+mvp;e-maile systemowe;4;1;0,125;0;szacunek
+bufor;20% na MVP z AI (25% na wariant bez AI);45;19;2,375;0;szacunek
+utrzymanie;2 h tygodniowo przez 8 tygodni pilotażu;16;16;2;0;założenie
+harmonogram;budowa MVP: 5 tygodni po ok. 19–23 h;;;;;plan autorki
+koszty;API Claude (Haiku 5.5) w pilotażu;;;;20;limit wydatków
+koszty;hosting, baza, domena po pilotażu (miesięcznie);;;;85;założenie
