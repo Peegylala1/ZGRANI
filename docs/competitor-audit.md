@@ -1,6 +1,6 @@
 # Audyt konkurencji — ZGRANI
 
-*Stan: 13.12.2026. Procedura: `competitor-audit` (skill `saas-architect`). Dotyczy opisu aplikacji w wersji 5.1 ([opis-aplikacji.md](opis-aplikacji.md)). Źródła: strony producentów, opisy w sklepach z aplikacjami i serwisy trzecie (lista na końcu). **Żadnej aplikacji nie testowano ręcznie**, więc pola wymagające obserwacji (czas do wartości, onboarding, wsparcie) mają wartość „brak danych”. Rynek polski nie był badany osobno.*
+*Stan: 14.12.2026. Procedura: `competitor-audit` (skill `saas-architect`). Dotyczy proponowanego zakresu MVP w wersji 6 ([opis-aplikacji.md](opis-aplikacji.md)). Źródła konkurencji pozostają takie jak w poprzednim desk research; nie wykonano nowego przeglądu funkcji opisanych w v6. **Żadnej aplikacji nie testowano ręcznie**, więc pola wymagające obserwacji (czas do wartości, onboarding, wsparcie) mają wartość „brak danych”. Rynek polski nie był badany osobno.*
 
 ## Najważniejszy wniosek
 
@@ -32,17 +32,20 @@ Osie: **zakres** (tylko termin → od pomysłu do spotkania) × **skąd pomysły
 | **Termin + kto przychodzi** | Howbout, Partiful | TRIPTI.ai | — |
 | **Od pomysłu do spotkania** | — | Cobble, NextMove | **ZGRANI (cel)** |
 
-Położenie konkurentów wynika z opisów, nie z testów.
+Położenie konkurentów wynika z opisów, nie z testów. Nowy zakres ZGRANI (kafelki z kosztami/datami, ekstrakcja podpisu, wstępny termin z zatwierdzeniem, Web Share Target/Skrót iOS i lokalny katalog) **nie został porównany w osobnym badaniu**; nie wnioskujemy, że konkurenci tych funkcji nie mają.
 
 ## Luki rynkowe (hipotezy)
 
 1. **Rolki jako źródło pomysłów ekipy:** nikt z przejrzanych nie łączy zapisanych rolek z decyzją grupy.
 2. **Spotkania w domu:** konkurenci z AI skupiają się na wyjściach na miasto; DIY, gotowanie i planszówki nie są obsługiwane.
 3. **Polski rynek i lokalni partnerzy:** brak danych o polskich odpowiednikach; do sprawdzenia.
+4. **Kafelki i terminy:** konkretne pola, daty kończące się i zatwierdzenie mogą ułatwiać organizację; brak danych, czy konkurenci mają podobny przepływ i czy ekipy go cenią.
+5. **Lokalny katalog wydarzeń:** Zwiadowca może dostarczać propozycje ze Szczecina; stabilność źródeł, ich warunki i unikalność tej funkcji: do sprawdzenia.
+6. **Udostępnianie z telefonu:** Android Web Share Target i Skrót iOS mogą ograniczyć tarcie, ale działanie i przewaga nad wklejeniem linku wymagają testu.
 
 ## MVP Scope (wniosek dla zakresu)
 
-Z audytu wynika, że MVP musi wygrywać w jednym miejscu: **rolka → decyzja → termin**. Funkcje, które konkurenci robią lepiej (rozbudowany kalendarz Howbout, zaproszenia Partiful), w MVP mają być proste. Szczegóły: [mvp-scoping.md](mvp-scoping.md).
+Z audytu wynika hipoteza, że MVP powinno wygrywać w jednym miejscu: **rolka → konkretne pola → decyzja → zatwierdzony termin**. Katalog Zwiadowcy i udostępnianie są dodatkowymi elementami do walidacji, nie potwierdzoną przewagą. Funkcje, które konkurenci robią lepiej (np. rozbudowany kalendarz, zaproszenia), w MVP mają być proste. Szczegóły i koszt pełnego zakresu: [mvp-scoping.md](mvp-scoping.md).
 
 ## Metrics to Track (do porównań z konkurencją)
 
@@ -66,12 +69,14 @@ Z audytu wynika, że MVP musi wygrywać w jednym miejscu: **rolka → decyzja �
 - **Kopiowanie:** Howbout albo Partiful mogą dodać tablicę pomysłów w jednej aktualizacji.
 - **Dane z drugiej ręki:** ceny i funkcje pochodzą z opisów, część jest sprzeczna.
 - **Platformy społecznościowe** mogą rozbudować własne planowanie wydarzeń w czacie.
+- Nowe funkcje v6 nie są zweryfikowaną luką konkurencyjną; brak świeżego testu produktów i rynku polskiego.
+- Katalog wydarzeń może zależeć od źródeł, których warunki albo formaty zmienią się; dozwolone metody pobierania: do sprawdzenia.
 
 ## Następny krok
 
 [icp-persona.md](icp-persona.md): doprecyzować ekipę startową i przygotować rozmowy.
 
-**Kluczowe pytanie:** co ekipa robi dziś z rolką, która jej się spodobała, i w którym momencie pomysł przepada?
+**Kluczowe pytanie:** czy test ręczny konkurentów pokaże, że kafelek z konkretnymi danymi i zatwierdzanym terminem rozwiązuje problem, którego używane dziś narzędzia nie rozwiązują?
 
 ## Źródła
 

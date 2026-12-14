@@ -1,10 +1,10 @@
 # Strategia GTM — ZGRANI
 
-*Stan: 13.12.2026. Procedura: `gtm-strategy`. Brak danych o zasięgach i konwersjach; wszystkie liczby to cele lub hipotezy. Płatne reklamy wykluczone na start.*
+*Stan: 14.12.2026. Procedura: `gtm-strategy`. Brak danych o zasięgach i konwersjach; wszystkie liczby to cele lub hipotezy. Płatne reklamy wykluczone na start.*
 
 ## 1. Preflight
 
-- **Produkt:** od rolki do spotkania (dom i wyjścia), darmowy dla użytkowników ([opis-aplikacji.md](opis-aplikacji.md)).
+- **Produkt:** od rolki do spotkania (dom i wyjścia), kafelek z konkretami, wstępny termin z zatwierdzeniem, dwaj agenci AI; darmowy dla użytkowników ([opis-aplikacji.md](opis-aplikacji.md)).
 - **Klient startowy:** stałe ekipy znajomych ze Szczecina ([icp-persona.md](icp-persona.md)).
 - **Budżet marketingowy:** 0 zł; czas autorki.
 - **Główny cel na 90 dni:** przejść bramkę walidacji (concierge + partner), a nie zdobyć jak najwięcej użytkowników.
@@ -17,6 +17,8 @@
 ## 3. Pozycjonowanie i messaging
 
 **Pozycjonowanie:** „ZGRANI to miejsce, w którym pomysły z rolek zamieniają się w spotkania Twojej ekipy”.
+
+**Wariant komunikatu do testu dla nowych funkcji (hipoteza):** „Z rolki do planu: konkrety, termin i zgoda ekipy w jednym miejscu”. Nie obiecywać automatycznego odczytu filmu ani prywatnej synchronizacji kalendarza.
 
 Dwa warianty strony głównej do testu A/B (hipotezy):
 - **A (rezultat):** „Od rolki do spotkania. Zapisz pomysł, zagłosujcie, ustalcie termin.”
@@ -31,6 +33,9 @@ Dwa warianty strony głównej do testu A/B (hipotezy):
 | Znajomi autorki jako pierwsze ekipy | dostęp od razu | 0 zł | wysoki (tylko na start) |
 | Grupy studenckie i miejskie w mediach społecznościowych | skupiają ekipy z jednego miasta | czas; tylko za zgodą moderatorów | średni |
 | Lokalni partnerzy pokazujący ZGRANI gościom | wspólny interes (zakupy grupowe) | czas | po pilotażu |
+| ZGRANI Wrapped (roczne podsumowanie do udostępnienia) | potencjalna zachęta do organicznego udostępniania | po MVP; koszt i efekt: brak danych | po pilotażu, do walidacji |
+
+Zwiadowca zbiera publiczne wydarzenia do katalogu produktu, ale sam w sobie nie jest kanałem akwizycji. ZGRANI Wrapped jest poza MVP i nie wlicza się do obecnych progów wzrostu.
 
 ## 5. Model monetyzacji
 
@@ -91,9 +96,12 @@ Co tydzień: notatki z concierge, liczba spotkań, pytania od ekip; co miesiąc:
 - Zasięg treści jest nieprzewidywalny.
 - Pierwsze ekipy to znajomi autorki: wynik może być zbyt optymistyczny.
 - Promowanie w grupach bez zgody moderatorów grozi usunięciem i złą opinią.
+- Udostępnianie z Androida/iOS może nie działać jednakowo; wklejenie linku pozostaje fallbackiem, a wykonalność trzeba sprawdzić na urządzeniach.
+- Zwiadowca zależy od publicznych źródeł i ich warunków; nie zakładamy scrapingu ani automatycznego publikowania.
+- Wrapped to niepotwierdzony kanał po MVP, nie wolno zakładać jego wiralności w prognozie.
 
 ## Następny krok
 
 E1 (rozmowy) w Szczecinie.
 
-**Kluczowe pytanie:** które 3 ekipy (spoza najbliższych przyjaciół autorki) zgodzą się na miesiąc concierge?
+**Kluczowe pytanie:** które 3 ekipy (spoza najbliższych przyjaciół autorki) zgodzą się na miesiąc concierge i pozwolą sprawdzić, czy nowe udostępnianie zmienia nawyk?

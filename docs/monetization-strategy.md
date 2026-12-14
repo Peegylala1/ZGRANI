@@ -1,6 +1,6 @@
 # Monetization Strategy — ZGRANI
 
-*Stan: 13.12.2026. Procedura: `monetization-strategy`. **Wszystkie stawki i konwersje to założenia** do zastąpienia danymi z concierge i od partnerów.*
+*Stan: 14.12.2026. Procedura: `monetization-strategy`. **Wszystkie stawki i konwersje to założenia** do zastąpienia danymi z concierge i od partnerów.*
 
 ## 1. Audyt modelu
 
@@ -40,19 +40,21 @@ Szablon zakłada trzy płatne poziomy dla użytkownika. W ZGRANI poziomy dotycz�
 | Odsetek wyjść kupionych przez link ZGRANI | 30% | założenie |
 | Prowizja | 5% | założenie (stawki: brak danych) |
 | **Przychód na aktywną ekipę miesięcznie** | 240 × 30% × 5% = **3,60 zł** | wynik założeń |
-| Koszt AI na ekipę miesięcznie (20 uruchomień Łowcy, ok. 8 tys. tokenów wejścia i 1,5 tys. wyjścia na uruchomienie, kurs 4 zł/$) | Haiku 5.5: ok. 0,12 zł; Sonnet 5.5: ok. 2,48 zł | ceny z cennika z 28.11.2026; zużycie tokenów: założenie |
+| Koszt AI na ekipę miesięcznie (20 uruchomień Łowcy, ok. 8 tys. tokenów wejścia i 1,5 tys. wyjścia na uruchomienie, kurs 4 zł/$) | Haiku 5.5: ok. 0,12 zł; Sonnet 5.5: ok. 2,48 zł | ceny z cennika z 28.11.2026; zużycie tokenów: założenie; nie obejmuje dodatkowych wywołań Rozpakowywacza |
+| Wyszukiwanie Zwiadowcy (3 zapytania/tydzień × 4,33 tygodnia, 10 USD/1000 zapytań, kurs 4 zł/$) | ok. 0,52 zł miesięcznie dla całej usługi | założenie; koszt tokenów Claude do obróbki wyników: brak danych |
 | Koszty stałe po pilotażu (hosting, domena) | ok. 85 zł miesięcznie | założenie z poprzedniej analizy |
-| **Próg pokrycia kosztów stałych** (Haiku; to **nie** jest próg rentowności projektu, bo nie wlicza pracy autorki) | ok. 25 aktywnych ekip (85 zł / 3,48 zł) | wynik założeń |
+| **Znany koszt stały z wyszukiwaniem** | ok. 85,52 zł miesięcznie | wynik założeń; bez nieznanego kosztu tokenów Zwiadowcy |
+| **Próg pokrycia znanych kosztów stałych** (Haiku; to **nie** jest próg rentowności projektu, bo nie wlicza pracy autorki) | ok. 25 aktywnych ekip (85,52 zł / 3,48 zł) | wynik założeń |
 
 **Warianty (te same koszty stałe 85 zł, Haiku 5.5):**
 
 | Wariant | Odsetek wyjść przez link | Prowizja | Przychód na ekipę | Próg pokrycia kosztów stałych |
 |---|---|---|---|---|
-| pesymistyczny | 10% | 3% | 0,72 zł | ok. 142 ekipy |
+| pesymistyczny | 10% | 3% | 0,72 zł | ok. 143 ekipy |
 | bazowy | 30% | 5% | 3,60 zł | ok. 25 ekip |
-| optymistyczny | 50% | 8% | 9,60 zł | ok. 9 ekip |
+| optymistyczny | 50% | 8% | 9,60 zł | ok. 10 ekip |
 
-(Liczone jako 85 zł / (przychód − 0,12 zł kosztu AI), zaokrąglone w górę; wszystkie wejścia to założenia.)
+(Liczone jako 85,52 zł / (przychód − 0,12 zł kosztu AI), zaokrąglone w górę; wszystkie wejścia to założenia. Koszt wyszukiwania jest wspólnym kosztem stałym, a koszty tokenów Zwiadowcy i Rozpakowywacza nie są ujęte.)
 
 **Wniosek:** w pilotażu przychód będzie praktycznie zerowy, a projekt utrzymuje się z darmowych planów usług. Model ma sens dopiero przy dziesiątkach aktywnych ekip w jednym mieście albo przy wyższej prowizji od lokalnych partnerów. Nie wliczono czasu autorki.
 
@@ -81,10 +83,13 @@ Szablon zakłada trzy płatne poziomy dla użytkownika. W ZGRANI poziomy dotycz�
 - Stawki prowizji i konwersja są nieznane; projekcja to ilustracja, nie prognoza.
 - Model wymaga skali, której pilotaż nie da.
 - Partnerzy mogą zmienić lub zamknąć programy.
+- Nowe wywołania Rozpakowywacza i przetwarzanie katalogu Zwiadowcy zwiększają koszt tokenów; zużycie i koszt: brak danych.
+- Koszt wyszukiwania 0,52 zł/mies. opiera się na 3 zapytaniach tygodniowo i podanej stawce 10 USD/1000; liczba zapytań oraz aktualna stawka wymagają weryfikacji.
 
 ## Źródła
 
 - Ceny modeli Claude (Haiku 5.5 $0,10 / $0,50, Sonnet 5.5 $2 / $10 za milion tokenów), stan 28.11.2026: https://docs.claude.com/en/docs/about-claude/pricing
+- Wyszukiwanie Zwiadowcy: 10 USD/1000 zapytań według stawki przekazanej do tej analizy; do niezależnego sprawdzenia w aktualnym cenniku Claude. Założenie wolumenu: 3 zapytania na jedno cotygodniowe uruchomienie (w MVP 1 źródło, uruchamiane przyciskiem).
 - eBilet, współpraca z partnerami: https://www.ebilet.pl/now/wspolpraca/ (stawek nie publikuje)
 - Tiqets, program partnerski: https://www.tiqets.com/pl/program-partnerski/partner/ (stawek nie sprawdzono)
 - Koszty stałe 85 zł: założenie z poprzedniej analizy (hosting ok. 80 zł + domena), niepotwierdzone cennikami
@@ -93,4 +98,4 @@ Szablon zakłada trzy płatne poziomy dla użytkownika. W ZGRANI poziomy dotycz�
 
 Zapytanie o warunki 1 programu partnerskiego i rozmowa z 1 lokalnym miejscem; [gtm-strategy.md](gtm-strategy.md).
 
-**Kluczowe pytanie:** jaka jest realna stawka prowizji i ile wyjść ekipa kupi przez link, a nie bezpośrednio?
+**Kluczowe pytanie:** jakie będą rzeczywiste koszty partnerów, wyszukiwania i dodatkowych wywołań AI przy tygodniowym katalogu oraz rozpakowywaniu rolek?

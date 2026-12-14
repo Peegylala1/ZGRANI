@@ -1,6 +1,6 @@
 # ZGRANI — opis aplikacji (propozycja do walidacji w `saas-architect`)
 
-**Autorka:** Laura Glina · **Przedmiot:** Tworzenie aplikacji internetowych 2026/2027 · **Wersja:** 5.1, 13.12.2026 (po stres-testach `kill-the-idea` wersji 4 i 5)
+**Autorka:** Laura Glina · **Przedmiot:** Tworzenie aplikacji internetowych 2026/2027 · **Wersja:** 6.1, 14.12.2026 (rozszerzony zakres MVP; nadal do walidacji)
 
 ## 1. Jednym zdaniem
 
@@ -34,17 +34,33 @@ Spotkania domowe nie muszą zarabiać. Ich zadaniem jest nawyk: ekipa, która co
 
 ## 5. Rozwiązanie (MVP)
 
-1. **Tablica pomysłów ekipy:** rolka z TikToka lub Instagrama trafia do ZGRANI przez „Udostępnij” na telefonie albo wklejenie linku, z jednym zdaniem notatki i oznaczeniem „dom” lub „wyjście”.
-2. **Głosowanie** na pomysły z tablicy i propozycje asystenta.
-3. **Termin:** każdy zaznacza, kiedy może, aplikacja wybiera najlepszy termin; jednym kliknięciem można dodać spotkanie do własnego kalendarza.
-4. **Kto przychodzi** i prosty podział zadań (np. kto kupuje materiały do DIY).
-5. **Przy wyjściach:** link do rezerwacji lub biletów u partnera.
+1. **Dodawanie rolki:** wklejenie linku wszędzie; na Androidzie „Udostępnij → Więcej → ZGRANI” przez Web Share Target zainstalowanej aplikacji webowej; na iPhonie gotowy Skrót iOS „Dodaj do ZGRANI” w menu Udostępnij. Jeśli link ma trafić do jednej ekipy, dodajemy go od razu; przy kilku pojawia się wybór „Do której ekipy?” (ostatnio używane na górze, można wybrać kilka). Bez decyzji trafia do prywatnej skrzynki „Moje pomysły”.
+2. **Kafelek rolki:** tablica pokazuje kategorię (DIY, gotowanie, planszówki, kino, koncert, jarmark, natura, sport), typ (dom / wyjście / wypad za miasto), koszt na osobę, czas, liczbę osób, potrzebne rzeczy i datę ważności albo „bez terminu”. Przy potrzebnych rzeczach jest „Podziel zakupy” do przypisania, kto co przynosi. Daty mają licznik, np. „zostało X dni”; wygasłe pozycje przechodzą do archiwum, a „Kończy się wkrótce” jest na górze tablicy.
+3. **Głosowanie i planowanie:** ekipa głosuje na zapisane rolki lub propozycje Łowcy. Przy pomyśle z datą ważności Łowca sprawdza dostępność ekipy i proponuje najlepszy termin jako **wstępny wpis wyłącznie w kalendarzu ekipy w ZGRANI**.
+4. **Zatwierdzenie i kalendarze prywatne:** przy tworzeniu ekipy wybiera się, czy termin zatwierdza organizator, czy większość. Dopiero po zatwierdzeniu każdy może osobno użyć „Dodaj do mojego kalendarza” (.ics). Nic nie jest automatycznie zapisywane do prywatnego kalendarza; eksport wymaga działania użytkownika.
+5. **Uczestnicy i wyjścia:** zaproszeni dołączają z linku bez zakładania konta; ekipa widzi listę osób i podział potrzebnych rzeczy. Przy wyjściach dostępny jest link do rezerwacji lub biletów partnera.
 
-Zaproszeni dołączają z linku, bez zakładania konta.
+### Dwóch agentów AI
 
-**Agent AI (wymóg projektu, uzasadniony w produkcie):** **Łowca pomysłów** to agent z pętlą narzędzi. Gdy ekipa nie może się zdecydować, proponuje 3 opcje dopasowane do liczby osób, budżetu i terminu. Źródła w MVP: rolki zapisane przez ekipę oraz ręcznie przygotowany katalog wydarzeń i ofert partnerów w Szczecinie (kilkadziesiąt pozycji uzupełnianych przez autorkę, bez wyszukiwania w internecie). Wyszukiwanie wydarzeń w internecie i prognoza pogody są poza MVP. Oferty partnerów są zawsze oznaczone „Partner” i nie wypychają lepiej pasujących pomysłów. Agent proponuje, ekipa decyduje. W concierge rolę agenta pełnię ręcznie (sama proponuję 3 opcje), żeby sprawdzić, czy propozycje w ogóle pomagają ekipie się zdecydować, zanim agent powstanie w kodzie.
+- **Zwiadowca (wersja lite w MVP):** raz w tygodniu, uruchamiany przyciskiem przez autorkę, sprawdza 1 publiczne źródło wydarzeń w Szczecinie (np. kalendarz miejski albo stronę kina), zgodnie z jego zasadami. Buduje katalog wydarzeń z datą, miejscem, ceną i kategorią, usuwa duplikaty oraz minione pozycje. Nowe wpisy czekają na akceptację autorki przed publikacją. Korzysta wyłącznie z danych publicznych. Automatyczne uruchamianie i kolejne źródła (łącznie 2–3) dochodzą po MVP, jeśli jakość pierwszego źródła się sprawdzi. Konkretne źródło i dozwolony sposób odczytu: **do sprawdzenia przed wdrożeniem**.
+- **Łowca:** agent z pętlą narzędzi do rolek ekipy, katalogu Zwiadowcy i dostępności. Proponuje 3 opcje dopasowane do grupy, wykorzystuje zapisane rolki i głosy, przypomina o kończących się wydarzeniach (np. „kończy się w niedzielę, w sobotę może 4 z 5”) i proponuje wstępny termin. Oferty partnerów są zawsze oznaczone „Partner”.
+- **Rozpakowywacz rolek** jest częścią Łowcy: korzysta z notatki dodającej osoby oraz podpisu rolki pobranego przez oficjalne oEmbed, gdy jest dostępne. Nie ogląda filmu. Samo nadawanie kategorii/pól jest pojedynczym wywołaniem modelu ze strukturalnym wynikiem, nie osobnym agentem. Gdy model nie jest pewny, zadaje jedno pytanie zamiast zgadywać; pola można poprawić jednym kliknięciem. Daty bez roku są liczone względem dnia dodania i oznaczane „do potwierdzenia”.
+- **Zasada:** agent proponuje, człowiek decyduje; Zwiadowca nie publikuje bez akceptacji autorki, Łowca nie zatwierdza spotkania za ekipę.
 
-**Poza MVP (po pilotażu):** pełna synchronizacja z kalendarzami, przypomnienia, zakup biletów bezpośrednio w aplikacji, stałe umowy z lokalnymi miejscami, Plan B przy złej pogodzie, wersja dla rodzin i par.
+### Świadome wykluczenia
+
+- Nie czytamy grup na Facebooku — brak dostępu i ryzyko naruszenia regulaminu.
+- Agent nie przegląda TikToka: Research API jest przeznaczone dla niekomercyjnych badaczy; scraping naruszałby regulamin.
+- Nie czytamy prywatnych czatów WhatsApp/Messenger.
+- Nie pobieramy zapisanych kolekcji z TikToka/Instagrama (brak API); jednorazowy import pobranego archiwum danych jest możliwością **do sprawdzenia**, nie funkcją MVP.
+
+### Po pilotażu (nie w MVP)
+
+- Bot na Instagramie: udostępnienie rolki w DM do @zgrani i przekazanie jej na tablicę przez Instagram Messaging API (załącznik `ig_reel` z podpisem). Tylko rozmowy 1:1, bez czatów grupowych; wymaga informacji, że to automat. Odbiór rolek zgłaszano jako problematyczny — wykonalność **do przetestowania**.
+- Zwiadowca na Instagramie: wyszukiwanie hashtagów (limit 30 unikalnych hashtagów na 7 dni na konto, App Review Meta, bez nazw autorów) oraz Business Discovery dla profili lokali partnerskich, np. nowych menu. Limity i dostępność wymagają sprawdzenia w aktualnej dokumentacji Meta.
+- Zdjęcie plakatu lub screenshot → karta wydarzenia.
+- ZGRANI Wrapped: roczne podsumowanie ekipy do udostępnienia na Instagramie jako możliwy kanał wzrostu.
+- Automatyczny Zwiadowca z 2–3 źródłami (później codziennie), nowości od partnerów i podpowiedź ekipy przez agenta przy udostępnianiu.
 
 ## 6. Model biznesowy (hipoteza, niepotwierdzona)
 
@@ -82,11 +98,15 @@ Treści na TikToku i Instagramie z pomysłami na spotkania w domu i wypady w oko
 - **Dwie strony rynku:** partnerzy nie przyjdą bez użytkowników; start od programów partnerskich, które nie wymagają negocjacji.
 - **Dotarcie:** zasięg treści w mediach społecznościowych jest niepewny.
 - **Łatwość kopiowania:** przewaga z historii ekip i partnerów buduje się powoli.
-- **Platformy TikTok i Instagram:** treść rolek nie jest pobierana; zmiana ich zasad może utrudnić podgląd linków.
-- **Prywatność i prawo:** dane uczestników i dostępności; sprzedaż biletów w aplikacji wymaga ustalenia formy działalności (dopiero po pilotażu).
+- **Platformy i źródła:** dostępność oEmbed, Web Share Target, Skrótu iOS oraz publicznego źródła wydarzeń trzeba przetestować; warunki źródeł mogą się zmienić. Nie zakładamy scrapingu.
+- **Jakość ekstrakcji:** podpis może nie zawierać wszystkich konkretów; błędna kategoria, koszt lub data może wymagać potwierdzenia przez użytkownika.
+- **Zwiadowca:** źródło może zmienić format, ograniczyć automatyczny odczyt albo nie podawać cen; częstotliwość aktualizacji raz na tydzień może nie wystarczyć. Każdy nowy wpis wymaga akceptacji autorki.
+- **Kalendarz:** brak automatycznego dostępu do prywatnych kalendarzy; reguła większości wymaga rozstrzygnięcia remisu i sposobu liczenia głosów (do ustalenia przed budową).
+- **Prywatność i prawo:** linki, notatki, dostępność, głosy i dane grupy; zgodę na oEmbed i przetwarzanie przez model trzeba opisać. Sprzedaż biletów w aplikacji i działalność pozostają poza MVP.
+- **Złożoność i czas:** MVP to ok. 159 h z pomocą AI (plan „9 tygodni” po ok. 18 h, decyzja autorki); szacunek niezmierzony, lista cięć na wypadek opóźnień w [mvp-scoping.md](mvp-scoping.md).
 
 ## Następny krok
 
-Akceptacja kierunku przez prowadzącego, rozmowy i concierge z sekcji 9, a potem przepisanie analizy w `plans/zgrani/` pod ten opis.
+Rozmowy i concierge z sekcji 9; budowa (plan „9 tygodni”, [mvp-scoping.md](mvp-scoping.md)) dopiero po spełnieniu bramki.
 
-**Kluczowe pytanie:** czy ekipy, które dziś wysyłają sobie rolki do czatu, zaczną je zapisywać w ZGRANI, jeśli dzięki temu spotkania będą się częściej odbywać?
+**Kluczowe pytanie:** czy ekipy zaczną zapisywać rolki i ustalać spotkania w ZGRANI na tyle regularnie, by uzasadnić pełne MVP z dwoma agentami?

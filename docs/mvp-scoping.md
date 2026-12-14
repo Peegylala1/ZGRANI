@@ -1,65 +1,73 @@
 # MVP Scope — ZGRANI
 
-*Stan: 13.12.2026. Procedura: `mvp-scoping`. Godziny to **szacunek, niezmierzony**, w dwóch wariantach: praca bez asystenta AI oraz z asystentem AI (generowanie typowego kodu, interfejsu i testów). **Plan autorki: 5 tygodni budowy z pomocą AI.** Kod MVP powstaje dopiero po bramce z [opis-aplikacji.md](opis-aplikacji.md) (sekcja 9).*
+*Stan: 14.12.2026. Procedura: `mvp-scoping`. Godziny to **szacunek, niezmierzony**, w dwóch wariantach: praca bez asystenta AI oraz z asystentem AI (generowanie typowego kodu, interfejsu i testów). **Decyzja autorki (14.12.2026): plan „9 tygodni”, budowa w ok. 9 tygodni po ok. 18 h tygodniowo (ok. 159 h z pomocą AI).** Kod MVP powstaje dopiero po bramce z [opis-aplikacji.md](opis-aplikacji.md) (sekcja 9).*
 
 ## Target Metrics (co walidujemy)
 
 - **Główna hipoteza:** ekipa przechodzi w ZGRANI od rolki do spotkania, które się odbywa.
 - **Metryka sukcesu:** co najmniej 2 spotkania ustalone w ZGRANI na ekipę miesięcznie, z czego co najmniej 70% dochodzi do skutku.
 - **Metryka przychodu (pomocnicza, po uruchomieniu MVP):** co najmniej 1 rezerwacja przez link partnera na ekipę w pierwszych 2 miesiącach. To inny, wyższy próg niż w bramce przed budową (tam: co najmniej 1 rezerwacja łącznie w concierge).
+- **Metryki nowych funkcji:** odsetek pól kafelka poprawionych przez użytkownika, liczba pytań doprecyzowujących, trafność dat bez roku, odsetek wstępnych terminów zatwierdzonych, liczba błędnych/odrzuconych wpisów Zwiadowcy. Progi: **brak danych**, ustalić po pilotażu.
 
 ## Core Loop
 
-Organizator zakłada ekipę → wysyła link → ekipa dodaje rolki (link + notatka) → głosuje lub prosi Łowcę o 3 propozycje → zaznacza dostępność → aplikacja wybiera termin → każdy może dodać spotkanie do swojego kalendarza (plik .ics) → (przy wyjściu) link do biletów partnera → po spotkaniu ekipa wraca z kolejną rolką.
+Organizator zakłada ekipę i wybiera tryb zatwierdzania → rolka trafia z menu Udostępnij albo przez wklejenie linku → Łowca przygotowuje kafelek z konkretnymi polami i prosi o doprecyzowanie, jeśli nie jest pewny → ekipa głosuje i zaznacza dostępność → przy dacie ważności Łowca proponuje wstępny termin w kalendarzu ekipy → organizator albo większość zatwierdza termin → każdy sam wybiera „Dodaj do mojego kalendarza” (.ics) → przy wyjściu link do partnera → po spotkaniu ekipa wraca z kolejną rolką.
 
 ## Audyt funkcji: cztery pytania
 
 | Funkcja | Bez niej nie ma wartości? | Ktoś zapłaci/wróci dzięki niej? | Da się ręcznie? | < 4 h? | Decyzja |
 |---|---|---|---|---|---|
-| Tablica pomysłów z rolek | tak | tak (powód powrotu) | nie | nie | **Tier 1** |
+| Kafelek rolki: kategoria, typ, koszt, czas, liczba osób, potrzebne rzeczy, data ważności, archiwum i „Kończy się wkrótce” | tak | tak (powód powrotu) | częściowo | nie | **Tier 1** |
 | Głosowanie | tak | — | tak (czat) | nie | **Tier 1** |
-| Termin z wyborem najlepszego | tak | — | tak (ankieta) | nie | **Tier 1** |
-| Eksport do kalendarza (.ics) | nie | wspiera powrót | — | tak | **Tier 1** |
+| Rozpakowywacz Łowcy: podpis oEmbed, gdy dostępny, i notatka; pytanie przy niepewności, edycja pól, daty bez roku do potwierdzenia | tak | tak (mniej ręcznego opisywania) | tak | nie | **Tier 1** |
+| Dostępność, wstępny termin w kalendarzu ekipy, zatwierdzenie organizatora albo większości, potem .ics | tak | — | tak | nie | **Tier 1** |
+| Udostępnianie: Android Web Share Target, Skrót iOS, wybór ekipy, „Moje pomysły”, wklejenie linku | tak (wklejenie linku jako fallback) | tak (mniej tarcia) | tak | nie | **Tier 1** |
 | Dołączanie z linku bez konta | tak (bez tego ekipa nie dołączy) | — | nie | nie | **Tier 1** |
-| Lista osób i prosty podział zadań | częściowo | — | tak | nie | **Tier 1** (zadania można przesunąć) |
+| Lista osób, potrzebnych rzeczy i „Podziel zakupy” | częściowo | — | tak | nie | **Tier 1** |
 | Link partnera z oznaczeniem „Partner” | nie dla użytkownika, tak dla przychodu | tak (prowizja) | tak | nie | **Tier 1** |
-| Łowca pomysłów (agent AI) | nie | możliwe | tak (concierge) | nie | **Tier 1**, wymóg projektu |
+| Łowca (agent): narzędzia do rolek ekipy, katalogu Zwiadowcy i dostępności | nie | możliwe | tak (concierge) | nie | **Tier 1**, wymóg projektu |
+| Zwiadowca lite (agent): 1 publiczne źródło, uruchamiany przez autorkę przyciskiem raz w tygodniu, deduplikacja, usuwanie minionych, akceptacja wpisów | nie | pośrednio (lokalne propozycje) | częściowo | nie | **Tier 1**, drugi agent; automatyzacja i kolejne źródła w Tier 2 |
 | Przypomnienia e-mail | nie | wspiera powrót | tak | nie | Tier 2 |
+| Zwiadowca automatyczny (harmonogram), 2–3 źródła | nie | pośrednio | tak (przycisk) | nie | Tier 2 |
 | Pełna synchronizacja kalendarza | nie | — | — | nie | Tier 3 |
 | Zakup biletów w aplikacji | nie | tak | link wystarcza | nie | Tier 3 |
 | Plan B (pogoda) | nie | — | tak | nie | Tier 3 |
 
 ## Tier 1 (Must-Have) z estymatą
 
+Szacunki obejmują nowy zakres funkcji i podstawowe testy integracji. Są hipotezą planistyczną, nie wynikiem pomiaru; koszty poprawiania kodu wygenerowanego przez AI mogą zmniejszyć oszczędność.
+
 | Obszar | Element | h bez AI | h z pomocą AI |
 |---|---|---|---|
-| Rdzeń | tablica pomysłów: link, notatka, kategoria dom/wyjście, podgląd linku | 16 | 10 |
+| Rdzeń | tablica i kafelek: kategorie, typ spotkania, koszt, czas, liczba osób, potrzebne rzeczy, data ważności, licznik, archiwum i sekcja „Kończy się wkrótce” | 24 | 16 |
 | Rdzeń | głosowanie | 10 | 5 |
-| Rdzeń | dostępność i wybór najlepszego terminu (algorytm w kodzie, nie w AI) | 18 | 10 |
-| Rdzeń | eksport spotkania do kalendarza (.ics) | 4 | 2 |
+| Rdzeń | dostępność, wstępny wpis w kalendarzu ekipy, zatwierdzanie (organizator/większość) i .ics dopiero po zatwierdzeniu | 26 | 16 |
+| Rdzeń | udostępnianie: Web Share Target, Skrót iOS, wybór jednej/wielu ekip, „Moje pomysły” i wklejenie linku | 20 | 14 |
 | Rdzeń | dołączanie z linku bez konta | 10 | 6 |
-| Rdzeń | lista osób i podział zadań | 10 | 5 |
+| Rdzeń | lista osób, potrzebnych rzeczy i podział zakupów | 12 | 7 |
 | Rdzeń | link partnera z oznaczeniem i zliczaniem kliknięć | 6 | 3 |
-| AI | Łowca pomysłów: pętla narzędzi (rolki ekipy + ręczny katalog wydarzeń i ofert w Szczecinie), limity, zgoda ekipy | 24 | 16 |
+| AI | Rozpakowywacz: podpis oEmbed, gdy dostępny, i notatka; wynik strukturalny, jedno pytanie przy niepewności, edycja pól, data bez roku do potwierdzenia | 18 | 12 |
+| AI | Łowca: agent z pętlą narzędzi do rolek, katalogu wydarzeń i dostępności; 3 propozycje; oznaczenie partnera | 30 | 20 |
+| AI / dane | Zwiadowca lite: 1 źródło publiczne, uruchamianie przyciskiem przez autorkę, odczyt zgodny z zasadami źródła, deduplikacja, usuwanie minionych pozycji, panel akceptacji | 16 | 10 |
 | Podstawa | konto organizatora (logowanie linkiem e-mail) | 12 | 4 |
-| Podstawa | interfejs (mobile-first) | 30 | 15 |
-| Podstawa | testy jednostkowe i E2E | 14 | 7 |
-| Podstawa | bezpieczeństwo i prywatność (RODO, polityka, usuwanie danych) | 14 | 8 |
-| Podstawa | wdrożenie | 8 | 3 |
+| Podstawa | interfejs mobile-first dla kafelka, skrzynki i zatwierdzeń | 38 | 20 |
+| Podstawa | testy jednostkowe, E2E i urządzeń (daty, uprawnienia, share, .ics, katalog) | 22 | 11 |
+| Podstawa | bezpieczeństwo i prywatność (RODO, polityka, zgody, usuwanie danych, uprawnienia ekipy) | 18 | 10 |
+| Podstawa | wdrożenie, logi i obsługa błędów Zwiadowcy | 8 | 4 |
 | Podstawa | e-maile systemowe | 4 | 1 |
-| | **Razem** | **180** | **95** |
+| | **Razem (bez bufora)** | **274** | **159** |
 
-**Harmonogram budowy (plan autorki): 5 tygodni**, czyli 95 h / 5 ≈ **19 h tygodniowo** (4 tygodnie: ok. 24 h tygodniowo). Z buforem 20% (dolna granica z `resource-analysis`): 114 h, ok. 23 h tygodniowo przez 5 tygodni.
+**Wybrany plan „9 tygodni” (decyzja autorki, 14.12.2026):** 159 h z pomocą AI, czyli ok. **9 tygodni po ok. 18 h** (8 tygodni: ok. 20 h). Z buforem 20%: 190,8 h, co mieści się w limicie 200 h procedury. Bez asystenta AI: 274 h (z buforem 25%: 342,5 h, powyżej limitu). Harmonogram tydzień po tygodniu: [resource-analysis.md](resource-analysis.md).
 
-**Jeśli tygodniowo wyjdzie mniej czasu**, w tej kolejności wypadają: podział zadań (zostaje sama lista osób), e-maile systemowe, podgląd rolek (zostaje link i notatka), część interfejsu; agent Łowca zostaje w wersji z jednym narzędziem (zapisane rolki ekipy). Takie cięcia dają ok. 75–80 h, czyli 5 tygodni przy ok. 15 h tygodniowo.
+Ten plan zachowuje wszystko, co wyróżnia ZGRANI (kafelek z konkretami, Rozpakowywacz, wstępny termin z zatwierdzeniem, Udostępnij, dwóch agentów), a odchudza tylko najdroższy element: Zwiadowca startuje z 1 źródłem i jest uruchamiany przyciskiem przez autorkę zamiast automatycznie z 2–3 źródeł (oszczędność ok. 19 h).
 
-Liczby dla porównania: inne plany w repozytorium prowadzącego szacowały MVP na 40–50 h (BookClub Pro), 10–12 dni (Śmieciarka) lub 2–3 tygodnie (SkillReclaim); żadna z tych wartości nie jest zmierzona, a projekty nie miały agenta AI.
+**Odrzucone warianty:**
+- **„5 tygodni” (ok. 95 h):** odkładał Rozpakowywacz, Udostępnij i Zwiadowcę, czyli cofał produkt do wersji 5.1 z jednym agentem.
+- **„Pełny zakres” (ok. 178 h, ok. 9–10 tygodni):** pełny Zwiadowca automatyczny z 2–3 źródłami już w MVP; przy tym samym czasie autorki bez zapasu, a automatyzacja może poczekać do sprawdzenia jakości 1 źródła.
 
-**Limit procedury ≤ 200 h:** spełniony w obu wariantach (180 h bez AI, 95 h z AI). Wariant bez AI z buforem 25% (225 h) przekracza limit; wariant z AI z buforem mieści się z zapasem.
+**Jeśli budowa się opóźni**, w tej kolejności wypadają: „Podziel zakupy” (zostaje lista rzeczy), Skrót iOS (zostaje wklejenie linku), wybór wielu ekip naraz, licznik i archiwum (zostaje sama data ważności).
 
-**Przyjęta definicja rdzenia:** funkcje pętli „rolka → decyzja → termin → (bilety)” **razem z agentem Łowcą**, bo to on pomaga w decyzji; bez interfejsu i podstawy technicznej. Przy tej definicji wariant z AI ma **60%** (57 z 95 h), czyli spełnia próg, a wariant bez AI 54% (98 ze 180 h), czyli nie spełnia. Pozostałe liczenia dla przejrzystości:
-
-**Udział rdzenia według innych definicji (wariant bez AI):** same funkcje rdzenia 74 h (41%); z agentem 98 h (54%); z interfejsem, który obsługuje rdzeń, 128 h (71%). W wariancie z AI: rdzeń 41 h (43%), z agentem 57 h (60%), z interfejsem 72 h (76%).
+**Udział rdzenia (definicja jawna):** do rdzenia zaliczono kafelek, głosowanie, terminarz i zatwierdzanie, wprowadzanie rolek, listę osób/rzeczy, link partnera oraz pracę Łowcy, Rozpakowywacza i Zwiadowcy (katalog jest źródłem propozycji do spotkań). To 109 h (69%) wariantu z AI. W wariancie bez AI jest to 172 h (63%). Wskaźnik zależy od klasyfikacji funkcji, ale nie zalicza interfejsu ani podstawy technicznej do rdzenia.
 
 ## Tier 2 (pierwsza aktualizacja)
 
@@ -67,11 +75,19 @@ Przypomnienia e-mail dla osób, które nie zaznaczyły dostępności; historia s
 
 ## What's Intentionally Cut
 
-Zakup biletów w aplikacji i płatności, stałe umowy z lokalnymi partnerami, dwustronna synchronizacja kalendarzy, Plan B i prognoza pogody, wyszukiwanie wydarzeń w internecie przez AI, wersje dla rodzin i par, aplikacja natywna. Pobieranie treści rolek: **nigdy** (do modelu trafia link i notatka ekipy).
+Zakup biletów w aplikacji i płatności, stałe umowy z lokalnymi partnerami, dwustronna synchronizacja kalendarzy, Plan B i prognoza pogody, wersje dla rodzin i par, aplikacja natywna, bot na Instagramie, wyszukiwanie po hashtagach i Business Discovery, rozpoznawanie zdjęć plakatów oraz ZGRANI Wrapped. Pobieranie lub oglądanie filmu z rolki: **nie robimy**; Rozpakowywacz używa wyłącznie notatki i podpisu dostępnego przez oficjalne oEmbed, jeśli jest dostępne.
+
+**Świadome wykluczenia źródeł i metod:**
+- Czytanie grup na Facebooku — brak dostępu i ryzyko naruszenia regulaminu.
+- Przeglądanie TikToka przez agenta — Research API jest przeznaczone dla niekomercyjnych badaczy; scraping naruszałby regulamin.
+- Czytanie prywatnych czatów WhatsApp/Messenger — brak dostępu i brak zgody na ingerencję w prywatną komunikację.
+- Pobieranie zapisanych kolekcji z TikToka/Instagrama — brak API. Jednorazowy import archiwum danych jest tylko możliwością do sprawdzenia, nie funkcją MVP.
+
+Zwiadowca ogranicza się do danych publicznych i źródeł, których warunki pozwalają na taki odczyt. Konkretne źródła, metoda pobierania i uprawnienia: **do sprawdzenia przed wdrożeniem**; nie zakładamy scrapingu.
 
 ## Tech Stack
 
-Next.js + TypeScript, Supabase (PostgreSQL i logowanie), Vercel, API Claude (Haiku 5.5), szczegóły: [tech-stack-audit.md](tech-stack-audit.md).
+Next.js + TypeScript, Supabase (PostgreSQL i logowanie), Vercel, API Claude (Haiku 5.5; cennik do sprawdzenia), funkcje udostępniania; szczegóły oraz niepewności: [tech-stack-audit.md](tech-stack-audit.md).
 
 ## Red Lines (czego nie wolno ciąć)
 
@@ -84,9 +100,9 @@ Next.js + TypeScript, Supabase (PostgreSQL i logowanie), Vercel, API Claude (Hai
 
 - [ ] Bramka przed budową spełniona (concierge + partner + co najmniej 1 zmierzona rezerwacja)
 - [x] Core loop opisany w jednym zdaniu
-- [x] Tier 1 ≤ 200 h (oba warianty)
-- [x] Harmonogram: 5 tygodni z pomocą AI
-- [ ] Potwierdzone ok. 19–20 h tygodniowo albo wybrane cięcia z listy powyżej
+- [x] Tier 1 mieści się w limicie po doliczeniu bufora (159 h z AI; 190,8 h z buforem)
+- [x] Decyzja autorki: plan „9 tygodni” (ok. 18 h tygodniowo)
+- [ ] Lista cięć na wypadek opóźnień zatwierdzona
 - [ ] Polityka prywatności i zgoda na AI
 
 ## Monitorowanie po starcie
@@ -96,13 +112,15 @@ Spotkania ustalone na ekipę tygodniowo, odsetek spotkań, które się odbyły, 
 ## [RISKS]
 
 - Wariant „z pomocą AI” zakłada, że kod generowany przez AI działa po niewielkich poprawkach; błędy w takim kodzie mogą zjeść oszczędność czasu.
-- 5 tygodni wymaga ok. 19–20 h tygodniowo; przy innych zajęciach to dużo.
-- Podgląd rolek zależy od zasad TikToka i Instagrama.
-- Agent AI zwiększa koszt i złożoność, a jego wartość nie jest jeszcze sprawdzona.
-- Bez bufora harmonogram jest napięty.
+- Plan „9 tygodni” to 159 h z pomocą AI (ok. 9 tygodni po 18 h); szacunki są niezmierzone.
+- Dwa procesy AI, pobieranie z publicznych źródeł i panel akceptacji zwiększają koszt, złożoność i ryzyko utrzymania.
+- OEmbed, Web Share Target, Skrót iOS i warunki źródła wydarzeń wymagają testu na docelowych urządzeniach i w aktualnej dokumentacji.
+- Daty bez roku, duplikaty i błędne ekstrakcje mogą wymagać ręcznej korekty; próg akceptowalnej jakości: brak danych.
+- Koszt wyszukiwania Zwiadowcy: założenie 3 zapytania na uruchomienie, 1 uruchomienie tygodniowo; dodatkowy koszt przetwarzania tekstu przez model: brak danych.
+- Zwiadowca uruchamiany ręcznie zależy od regularności autorki; jeśli się sprawdzi, automatyzacja w Tier 2.
 
 ## Następny krok
 
 [user-journey-map.md](user-journey-map.md) i [tech-stack-audit.md](tech-stack-audit.md).
 
-**Kluczowe pytanie:** czy concierge pokaże, że bez agenta AI ekipy też się decydują, czyli czy agent jest wartością, czy tylko wymogiem?
+**Kluczowe pytanie:** czy po pierwszych 4 tygodniach budowy tempo pozwala utrzymać 9-tygodniowy plan, czy trzeba sięgnąć po listę cięć?
